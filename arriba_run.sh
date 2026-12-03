@@ -38,8 +38,8 @@ set -eo pipefail
 ### Set parameters for script
 BASE_DIR="$PWD"
 SAMPLE_SHEET=$1
-INPUT_DIR=$2
-OUTPUT_DIR=$3
+INPUT_DIR=${2%/}/
+OUTPUT_DIR=${3%/}/
 MODE=$4
 ARRIBA_VER="v2.5.1"
 ARRIBA_DIR="arriba_${ARRIBA_VER}"
