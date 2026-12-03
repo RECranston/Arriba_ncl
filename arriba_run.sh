@@ -197,7 +197,7 @@ rm ${OUTPUT_DIR}${SAMPLE_ID}.bam
 ### Plot fusions
 echo -ne "\nPlotting Arriba fusions...\n"
 
-# export the R libraries location (downloaded during comet_prep_arriba.sh)
+# export the R libraries location (downloaded during arriba_prep.sh)
 export R_LIBS="${BASE_DIR}/R_packages"
 ${BASE_DIR}/${ARRIBA_DIR}/draw_fusions.R \
        --fusions=${OUTPUT_DIR}${SAMPLE_ID}_fusions.tsv \
