@@ -48,6 +48,8 @@ module load cutadapt
 module load Trim_Galore
 echo -en " * Environment set up.\n"
 
+set -eo pipefail
+
 # Create output dirs if they don't exist
 echo -en " * Creating output directory...\n"
 mkdir -p ${OUTPUT_DIR}
