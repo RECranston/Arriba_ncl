@@ -36,7 +36,7 @@ ARRIBA_REL="https://github.com/suhrig/arriba/releases/download/${ARRIBA_VER}/arr
 echo "Detecting if Arriba is present"
 if [[ -f ${ARRIBA} ]]
 then
-    echo -en " * Arriba binary found, no need to fetch and compile\n"
+    echo -en " * Arriba binary found, no need to fetch\n"
 else
     echo -en " * Arriba not found, downloading release...\n"
     # rm incomplete downloads or extractions
