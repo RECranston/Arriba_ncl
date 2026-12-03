@@ -40,7 +40,7 @@ The scripts include:
   ```
   sbatch ./arriba_prep.sh
   ```
-* The defined arriba release will now be downloaded and compiled. Defined genome files and annotations will be downloaded and associated STAR indexes will be generated.
+* The defined arriba release will now be downloaded. Defined genome files and annotations will be downloaded and associated STAR indexes will be generated.
 * Move all fastq.gz files for analysis (or symlink using `ln -s`) to a sub-directory within the current directory.
 
 ### Run the pipeline
@@ -85,7 +85,7 @@ The scripts include:
   sbatch ./arriba_run.sh [tab delimited sample sheet] [input fastq dir (relative)] [output dir (relative)] [PAIRED_END|SINGLE_END]
   ```
 * `[tab delimited sample sheet]` is the name of the sample sheet (`.txt` file) of fastq.gz file locations and associated sample names created after trimming.
-* `[input fastq dir (relative)]` is the location of the directory containing the fastq.gz files relative to the current directory e.g. `trimmed_fastq/` (note the trailing “/”). This is the directory which was created and populated during the setup stage.
+* `[input fastq dir (relative)]` is the location of the directory containing the fastq.gz files relative to the current directory e.g. `trimmed_fastq/` (note the trailing “/”). This is the output directory from the trimming step.
 * Similarly `[output dir (relative)]` is the location of the directory where the output data is to be stored, relative to the current directory e.g. `arriba_output/` (note the trailing “/”).
 * `[PAIRED_END|SINGLE_END]` specifies whether the input data is paired-end or single-end.
 * Please edit the script header to assign the correct account name to the sbatch run and the correct number of jobs in the array, and jobs to be simultaneously performed. This can usually be defined by the number of rows in the sample sheet e.g. `cat sample_sheet.txt | wc -l`.   
