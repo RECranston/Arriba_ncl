@@ -163,7 +163,6 @@ fi
 # Post alignment clean up
 echo -ne "Performing post-alignment clean-up for ${SAMPLE_ID}\n"
 mv ${OUTPUT_DIR}${SAMPLE_ID}.Aligned.out.bam ${OUTPUT_DIR}${SAMPLE_ID}.bam
-rm ${OUTPUT_DIR}${SAMPLE_ID}.Log.final.out
 rm ${OUTPUT_DIR}${SAMPLE_ID}.Log.out
 rm ${OUTPUT_DIR}${SAMPLE_ID}.Log.progress.out
 rm ${OUTPUT_DIR}${SAMPLE_ID}.SJ.out.tab
