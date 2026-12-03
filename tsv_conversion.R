@@ -101,7 +101,7 @@ convert_tsvs <- function(pattern = "_fusions.discarded.tsv|_fusions.tsv",
     
     # set output colnames
     colnames(test.dat) <- my.col.names
-    
+    test.dat$read_identifiers <- substr(test.dat$read_identifiers, 1, 32000)
     
     write.xlsx(test.dat, file = paste0(out.dir, my.file.name, ".xlsx"), keepNA = TRUE)
     print(paste0("written out ", regID, " ", msg.part2))
