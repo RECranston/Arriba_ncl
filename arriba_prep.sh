@@ -8,8 +8,6 @@
 #SBATCH --output=slurm_log_%j.out
 
 
-# STAR index making 8 cpus
-
 echo -en "\nA script for preparing working dir for Arriba RNA-Seq fusion detection\n\n"
 echo -en "Ruth Cranston 2026\n"
 echo " "
@@ -56,16 +54,17 @@ REF="GRCh38"
 ANNO="GENCODE38"
 REF_ANNO="${REF}+${ANNO}"
 STAR_INDEX_DIR="STAR_index_${REF}_${ANNO}"
-STARI_CPU=8
 
 echo -ne "\nDetecting if STAR index is present\n"
 if [[ -f ${STAR_INDEX_DIR}/SA ]]
 then
     echo -en " * STAR index ${STAR_INDEX_DIR} found, no need to rebuild\n"
 else
-    echo -en " * STAR index not found, downloading and building on $STARI_CPU cpu core(s)... (this may take some time)\n"
-    # Run script with options
-    ./${ARRIBA_DIR}/download_references.sh ${REF_ANNO}
+    echo -en " * STAR index not found, downloading and building on ${SLURM_CPUS_PER_TASK} cpu core(s)... (this may take some time)\n"
+    # remove any half-built index from a previous failed run
+    [[ -d ${STAR_INDEX_DIR} ]] && rm -rf ${STAR_INDEX_DIR}
+    # THREADS is read by download_references.sh to set STAR's thread count
+    THREADS=${SLURM_CPUS_PER_TASK} ./${ARRIBA_DIR}/download_references.sh ${REF_ANNO}
 fi
 
 # create directory for R packages
