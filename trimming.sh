@@ -56,7 +56,7 @@ mkdir -p ${OUTPUT_DIR}
 mkdir -p ${OUTPUT_DIR}fastqc_output
 
 # Get the correct row for this array task
-LINE=$(sed -n "${SLURM_ARRAY_TASK_ID}p" ${SAMPLE_SHEET})
+LINE=$(sed -n "${SLURM_ARRAY_TASK_ID}p" "${SAMPLE_SHEET}" | tr -d '\r')
 
 # Get files from sheet
 SAMPLE_ID=$(echo $LINE | awk '{print $1}')
