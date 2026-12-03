@@ -43,7 +43,6 @@ FORMAT=$4
 echo -en " * Loading modules...\n"
 module --force purge
 module load FastQC
-module load MultiQC
 module load pigz
 module load cutadapt
 module load Trim_Galore
