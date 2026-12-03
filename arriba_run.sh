@@ -33,6 +33,8 @@ module load Python/3.12.3-GCCcore-13.3.0
 module load R/4.4.2-gfbf-2024a
 echo -en "Environment set up.\n"
 
+set -eo pipefail
+
 ### Set parameters for script
 BASE_DIR="$PWD"
 SAMPLE_SHEET=$1
