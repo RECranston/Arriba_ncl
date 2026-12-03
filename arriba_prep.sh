@@ -57,7 +57,7 @@ STAR_INDEX_DIR="STAR_index_${REF}_${ANNO}"
 STARI_CPU=8
 
 echo -ne "\nDetecting if STAR index is present\n"
-if [[ -d ${STAR_INDEX_DIR} ]]
+if [[ -f ${STAR_INDEX_DIR}/SA ]]
 then
     echo -en " * STAR index ${STAR_INDEX_DIR} found, no need to rebuild\n"
 else
