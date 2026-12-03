@@ -88,9 +88,10 @@ The scripts include:
   ```
   #SBATCH --array=1-10%2
   ```
-* Run the script using your custom input e.g.:
+* Run the script using your custom input and specify either `SINGLE_END` for single-ended data or `PAIRED_END` for paired end data e.g.:
   ```
-  sbatch ./arriba_run.sh sample_sheet.txt trimmed_fastq/ arriba_output/
+  sbatch ./arriba_run.sh sample_sheet.txt trimmed_fastq/ arriba_output/ PAIRED_END
+  sbatch ./arriba_run.sh sample_sheet.txt trimmed_fastq/ arriba_output/ SINGLE_END
   ```
 * Resulting data is saved to the defined output directory including `.bam`, `.bam.bai`, `.pdf` reports from `draw_fusions.R`, and `.tsv` files containing detected fusions and discarded fusion calls.
 * Helper `tsv_conversion.R` script can be used to convert `.tsv` output files into `.xlsx` files for easy manual review. `tsv_conversion.R` requires editing to include file input and output paths.
