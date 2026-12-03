@@ -32,6 +32,10 @@ The scripts include:
   chmod 777 *.R
   ```
 * Edit the script header of `trimming.sh`,  `arriba_prep.sh` and `arriba_run.sh` to assign the correct account name to the sbatch run.
+* Make a directory for the job logs:
+  ```
+  mkdir -p logs
+  ```
 * Run the setup script.
   ```
   sbatch ./arriba_prep.sh
@@ -78,7 +82,7 @@ The scripts include:
   ```
 * Parameters required for arriba_run.sh can be checked by running ./arriba_run.sh in the terminal:
   ```
-  sbatch ./arriba_run.sh <tab delimited sample sheet> <input fastq dir (relative)> <output dir (relative)>
+  sbatch ./arriba_run.sh [tab delimited sample sheet] [input fastq dir (relative)] [output dir (relative)] [PAIRED_END|SINGLE_END]
   ```
 * `<tab delimited sample sheet>` is the name of the sample sheet (`.txt` file) of fastq.gz file locations and associated sample names created during the setup stage.
 * `<input fastq dir (relative)>` is the location of the directory containing the fastq.gz files relative to the current directory e.g. `trimmed_fastq/` (note the trailing “/”). This is the directory which was created and populated during the setup stage.
