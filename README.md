@@ -46,7 +46,7 @@ The scripts include:
 ### Run the pipeline
 * Prepare the tab-separated sample sheet for trimming the `fastq.gz` files and save as a `.txt` file.  
   For single-ended data, there should be two columns - sample name and file name.  
-  For paired-end data, the should be three columns - sample name, R1 file name and R2 file name.  
+  For paired-end data, there should be three columns - sample name, R1 file name and R2 file name.  
   Single ended:
   ```
   sample_name  sample1_L001.fastq.gz
@@ -69,7 +69,7 @@ The scripts include:
 * Once trimming is completed, prepare a tab-separated `.txt` file of the trimmed `fastq.gz` files in a similar way for either single-ended or paired-end data. Note the file suffixes are different between trimmed single-ended and paired-end files.  
   Single ended:
   ```
-  sample_name  sample1_R1_trimmed.fastq.gz
+  sample_name  sample1_L001_trimmed.fastq.gz
   ```
   Paired end:  
   ```
@@ -84,7 +84,7 @@ The scripts include:
   ```
   sbatch ./arriba_run.sh [tab delimited sample sheet] [input fastq dir (relative)] [output dir (relative)] [PAIRED_END|SINGLE_END]
   ```
-* `[tab delimited sample sheet]` is the name of the sample sheet (`.txt` file) of fastq.gz file locations and associated sample names created during the setup stage.
+* `[tab delimited sample sheet]` is the name of the sample sheet (`.txt` file) of fastq.gz file locations and associated sample names created after trimming.
 * `[input fastq dir (relative)]` is the location of the directory containing the fastq.gz files relative to the current directory e.g. `trimmed_fastq/` (note the trailing “/”). This is the directory which was created and populated during the setup stage.
 * Similarly `[output dir (relative)]` is the location of the directory where the output data is to be stored, relative to the current directory e.g. `arriba_output/` (note the trailing “/”).
 * `[PAIRED_END|SINGLE_END]` specifies whether the input data is paired-end or single-end.
