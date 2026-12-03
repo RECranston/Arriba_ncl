@@ -21,6 +21,8 @@ module load STAR
 module load R/4.4.2-gfbf-2024a
 echo -en "Environment set up.\n"
 
+set -eo pipefail
+
 ### Prepare all indexes and gene lists etc
 
 # Set parameters
