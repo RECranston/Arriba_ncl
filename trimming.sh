@@ -6,7 +6,7 @@
 #SBATCH --cpus-per-task=8
 #SBATCH --job-name=trimming
 #SBATCH --output=logs/trimming_%A_%a.out
-#SBATCH --array=1-1%1
+#SBATCH --array=1-10%10
 
 # Script to run Trim_Galore on a list of fastq files (paired end or single end)
 # Ruth Cranston 2026
