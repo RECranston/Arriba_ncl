@@ -7,7 +7,7 @@ The scripts include:
     * For trimming of raw `.fastq.gz` files using [TrimGalore](https://github.com/felixkrueger/trimgalore)
     * Includes quality checking using [FastQC](https://github.com/s-andrews/fastqc)
 * `arriba_prep.sh`:
-    * Arriba release (v2.5.1), associated references and genome build (GRCh38) and annotation (GENCODE38) are downloaded and compiled where necessary.
+    * Arriba release (v2.5.1), associated references and genome build (GRCh38) and annotation (GENCODE38) are downloaded where necessary.
     * STAR indexes are generated.
     * Required R packages are installed in a local directory.
 * `arriba_run.sh`
