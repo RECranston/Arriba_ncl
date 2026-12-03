@@ -38,15 +38,12 @@ if [[ -f ${ARRIBA} ]]
 then
     echo -en " * Arriba binary found, no need to fetch and compile\n"
 else
-    echo -en " * Arriba not found, downloading and compiling from source...\n"
+    echo -en " * Arriba not found, downloading release...\n"
     # rm incomplete downloads or extractions
     [[ -e arriba_${ARRIBA_VER}.tar.gz ]] && rm arriba_${ARRIBA_VER}.tar.gz
     [[ -e arriba_${ARRIBA_VER} ]] && rm -rf arriba_${ARRIBA_VER}
     wget -q ${ARRIBA_REL}
     tar -xf arriba_${ARRIBA_VER}.tar.gz
-    cd ${ARRIBA_DIR}
-    make
-    cd $BASE_DIR
 fi
 
 # Detect if STAR index + reference and annotation is present
