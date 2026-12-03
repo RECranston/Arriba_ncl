@@ -51,7 +51,7 @@ STAR_INDEX_DIR="STAR_index_${REF}_${ANNO}"
 
 ### Script starts - running as an array
 
-# Remove output dir file if exists
+# Make directories if needed
 mkdir -p ${OUTPUT_DIR}
 mkdir -p logs
 
@@ -88,6 +88,9 @@ if [[ "$MODE" == "PAIRED_END" ]]; then
     R1_CSV=$(IFS=,; echo "${R1_FULL[*]}")
     R2_CSV=$(IFS=,; echo "${R2_FULL[*]}")
 
+    # remove any old, failed runs
+    rm -rf ${OUTPUT_DIR}TmpDir_${SAMPLE_ID}
+    
     # STAR align command - paired end
     STAR --runThreadN ${SLURM_CPUS_PER_TASK} \
          --genomeDir ${STAR_INDEX_DIR} \
@@ -128,6 +131,9 @@ else
 
     R1_CSV=$(IFS=,; echo "${R1_FULL[*]}")
 
+    # remove any old, failed runs
+    rm -rf ${OUTPUT_DIR}TmpDir_${SAMPLE_ID}
+    
     # STAR align command - single end
     STAR --runThreadN ${SLURM_CPUS_PER_TASK} \
          --genomeDir ${STAR_INDEX_DIR} \
